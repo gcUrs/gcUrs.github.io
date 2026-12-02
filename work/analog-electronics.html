@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analog electronics · Giancarlo Urselli</title>
+  <meta name="description" content="Case study: an AM radio receiver, op-amp and transistor circuits, and an automated, reproducible measurement pipeline. Physics 111A, labs 6–9.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Giancarlo Urselli</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#background">Background</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">≡</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#work">← Selected work</a> &nbsp;/&nbsp; 04</p>
+
+    <section class="cs-hero">
+      <div>
+        <p class="kicker">Case study · Lab series</p>
+        <h1>Analog electronics, built and automated</h1>
+        <p class="lede">A semester of bench work, from an AM radio receiver to op-amp and transistor circuits. Behind it is a measurement pipeline I scripted so that every number in every report can be regenerated with a single command.</p>
+      </div>
+      <dl class="glance">
+        <div><dt>Context</dt><dd>UC Berkeley · Physics 111A (Labs 6–9)</dd></div>
+        <div><dt>Period</dt><dd>Oct – Nov 2026</dd></div>
+        <div><dt>Instrument</dt><dd>Analog Discovery Studio (scope, wavegen, supplies)</dd></div>
+        <div><dt>Tools</dt><dd>Python · WaveForms SDK · numpy/scipy · matplotlib</dd></div>
+        <div><dt>Parts</dt><dd>LF356 op-amps · 2N2219 / 2N2905 · JFETs · LC tanks</dd></div>
+      </dl>
+    </section>
+
+    <dl class="metrics">
+      <div><dt>29</dt><dd>problems, each with its own data and analysis</dd></div>
+      <div><dt>863 kHz</dt><dd>radio tuner resonance, Q ≈ 19.4</dd></div>
+      <div><dt>1</dt><dd>command to rebuild each lab report</dd></div>
+      <div><dt>Every</dt><dd>deviation from the handout logged and quantified</dd></div>
+    </dl>
+
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#radio">An AM radio, analysed</a></li>
+          <li><a href="#circuits">The circuits</a></li>
+          <li><a href="#pipeline">The pipeline</a></li>
+          <li><a href="#debugging">Debugging on the bench</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <section id="radio">
+          <h2><span class="n">01</span>An AM radio, analysed</h2>
+          <p>Lab 6 was a working AM receiver: an LC tuner and JFET RF amplifier, then a demodulator and audio amplifier. I swept the tuner with scripted frequency scans and characterised it fully.</p>
+          <figure class="figure wide">
+            <img src="../assets/img/L6.3c_coarse_scan_3nF.png" alt="Coarse frequency scan of the AM tuner from 100 kHz to 2 MHz" loading="lazy">
+            <figcaption><b>L6.3c</b>Coarse scan from 100 kHz to 2 MHz. The tank resonance dominates, and small extra bumps are real broadcast AM stations picked up by the antenna.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Resonance at 863.4 kHz</strong> with a 44.4 kHz bandwidth, giving <strong>Q = 19.4</strong> (19.7 ± 0.1 from a resonance fit) and L = 11.3 µH.</li>
+            <li><strong>Why L was low:</strong> Wheeler's formula shows the expected ~20 µH holds only for a tightly wound coil. Our loosely wound coil predicts ~12 µH, which an independent measurement confirmed.</li>
+            <li><strong>Where the loss comes from:</strong> I ruled out each candidate quantitatively. The gate resistance is about 10⁶× too large to matter, the copper (even with skin effect) is 8–19× too small, and the generator's reflected impedance is bounded by keeping the coupling k &lt; 0.018. That leaves dielectric loss in the ceramic capacitors (~3 Ω ESR) as the dominant mechanism.</li>
+          </ul>
+          <figure class="figure">
+            <img src="../assets/img/L6.3f_coarse_scan_1nF_vs_3nF.png" alt="Tuner response with 1 nF versus 3 nF capacitors" loading="lazy">
+            <figcaption><b>L6.3f</b>Swapping the tuning capacitor (1 nF vs 3 nF) shifts the resonance as predicted. This separates stray capacitance (~28 pF) from the coil's inductance.</figcaption>
+          </figure>
+        </section>
+
+        <section id="circuits">
+          <h2><span class="n">02</span>The circuits</h2>
+          <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Lab</th><th>Built and measured</th></tr></thead>
+            <tbody>
+              <tr><td>6 · Radio</td><td>LC tuner and JFET RF amp, demodulator and audio amplifier</td></tr>
+              <tr><td>7 · Op-amps I</td><td>Follower, inverting and non-inverting amps, output impedance (derived and measured), differential amp, summing amp</td></tr>
+              <tr><td>8 · Op-amps II</td><td>Photodiode current-to-voltage converter, current source, active multistage filters, comparator, hysteretic comparator, relaxation oscillator, absolute-value circuit</td></tr>
+              <tr><td>9 · Op-amps III</td><td>Output current limit, speaker driver, emitter follower, push-pull output stage with and without feedback, gain-bandwidth, differentiator, LF356 noise spectrum, active rectifier</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+
+        <section id="pipeline">
+          <h2><span class="n">03</span>The pipeline</h2>
+          <p>Instead of copying numbers off a screen, I drove the instrument from Python through the Analog Discovery SDK, with small tools for DC sweeps, sine fits, Bode plots, amplitude sweeps, transients and noise spectra (Welch-averaged FFTs).</p>
+          <ul>
+            <li><strong>One folder per problem</strong>, all laid out the same way: <code>data/</code>, <code>figures/</code>, <code>screenshots/</code>, <code>results.md</code> and <code>analyze.py</code>.</li>
+            <li><strong>Every number is regenerated</strong> by that problem's <code>analyze.py</code> from the raw data, so nothing is typed in by hand.</li>
+            <li><strong>One command builds the report.</strong> A report builder stitches every problem's results into a single write-up.</li>
+            <li><strong>The tools carry forward:</strong> each lab inherits and extends the previous lab's toolkit, and the same tools now run the bench experiments in my <a href="phase-keyed-signalling.html">final project</a>.</li>
+          </ul>
+        </section>
+
+        <section id="debugging">
+          <h2><span class="n">04</span>Debugging on the bench</h2>
+          <p>Real circuits rarely work the first time. I treat each failure as a result to record, not something to hide:</p>
+          <ul>
+            <li>An amplifier reading a "gain" of ~100 turned out to be a probe on the wrong node. Working out why gave exactly the factor the op-amp's output had to swing.</li>
+            <li>An op-amp acting as a comparator traced back to a feedback resistor that wasn't making contact. That invalid run is kept in the data but excluded from the analysis.</li>
+            <li>A relaxation oscillator stayed dead until four separate faults were fixed, from a disabled supply to a mislabelled resistor. I then changed the tooling so the supply-enable fault can't recur.</li>
+            <li>When a part was swapped (330 Ω for 300 Ω), I logged it with its quantified effect: about 10% less LED current and photocurrent.</li>
+          </ul>
+          <p class="pull">A good lab notebook records what went wrong, how I knew, and what it changes in the numbers.</p>
+        </section>
+
+        <section id="learned">
+          <h2><span class="n">05</span>What I learned</h2>
+          <ul>
+            <li>Automating the measurement is what makes it trustworthy and repeatable.</li>
+            <li>When reality disagrees with the model, find the reason quantitatively, ruling candidates out one by one.</li>
+            <li>Good structure pays off: the final project was faster to start because the tooling already existed.</li>
+          </ul>
+          <div class="chips"><span>Analog design</span><span>RF</span><span>Op-amps</span><span>Instrument automation</span><span>Error analysis</span></div>
+        </section>
+
+        <nav class="next">
+          <a href="phase-keyed-signalling.html"><span>← Previous</span><strong>Phase-keyed signalling</strong></a>
+          <a href="connect-catalogue.html"><span>Next case study →</span><strong>Connect Catalogue</strong></a>
+        </nav>
+      </article>
+    </div>
+
+    <footer class="footer"><span>© <span class="year">2026</span> Giancarlo Urselli</span><a href="../index.html#contact">Get in touch →</a></footer>
+  </main>
+  <script src="../main.js"></script>
+</body>
+</html>

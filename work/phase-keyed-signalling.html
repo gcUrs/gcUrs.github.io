@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase-keyed signalling · Giancarlo Urselli</title>
+  <meta name="description" content="Research case study: phase-keyed multi-tone signalling with passive L/C networks, simulated, pre-registered and tested on the bench.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Giancarlo Urselli</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#background">Background</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">≡</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#work">← Selected work</a> &nbsp;/&nbsp; 03</p>
+
+    <section class="cs-hero">
+      <div>
+        <p class="kicker">Case study · Research · in progress</p>
+        <h1>Phase-keyed multi-tone signalling</h1>
+        <p class="lede">Sending data as a chord rather than a click: several tones down one wire, each carrying bits in its phase. The phase is set passively by capacitors and inductors, and a Fourier transform pulls the tones back apart.</p>
+      </div>
+      <dl class="glance">
+        <div><dt>Context</dt><dd>UC Berkeley · Physics 111A final project</dd></div>
+        <div><dt>Team</dt><dd>With a lab partner</dd></div>
+        <div><dt>Period</dt><dd>Nov 2026 – present</dd></div>
+        <div><dt>Output</dt><dd>Paper (in preparation)</dd></div>
+        <div><dt>Tools</dt><dd>Python / numpy · Analog Discovery · RC/LC networks · op-amp summers</dd></div>
+      </dl>
+    </section>
+
+    <dl class="metrics">
+      <div><dt>0 / 714</dt><dd>bit errors in the simulated two-tone link</dd></div>
+      <div><dt>90°</dt><dd>lead/lag gap, predicted at every frequency</dd></div>
+      <div><dt>5</dt><dd>pre-registered, testable hypotheses</dd></div>
+      <div><dt>6</dt><dd>experiments, from simulation to noise limits</dd></div>
+    </dl>
+
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#idea">The idea</a></li>
+          <li><a href="#honest">What's new, and what isn't</a></li>
+          <li><a href="#sim">Simulate first</a></li>
+          <li><a href="#plan">Hypotheses &amp; experiments</a></li>
+          <li><a href="#review">Peer review</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <section id="idea">
+          <h2><span class="n">01</span>The idea</h2>
+          <p>A normal digital link sends one bit per time slot: the voltage is high or low. Instead, we send a short <strong>symbol</strong>: a sum of N sine waves at distinct frequencies, where each tone carries information in whether it <em>leads</em> or <em>lags</em> a reference.</p>
+          <p>Capacitors and inductors create those phases naturally. A capacitive branch makes current lead the voltage, and an inductive or RC low-pass branch makes it lag. At a network's corner frequency the high-pass sits at +45° and the low-pass at −45°: two states exactly 90° apart. All the tones share one wire, and the receiver separates them with a DFT (or LC band-pass filters), reads each phase, and recovers the bits.</p>
+          <figure class="figure">
+            <img src="../assets/img/F0a_element_phase.png" alt="Simulated phase of lead and lag networks versus frequency" loading="lazy">
+            <figcaption><b>F0a</b>Simulated lead and lag network phases. The gap is exactly 90° at every frequency, because H<sub>HP</sub>/H<sub>LP</sub> = jωRC. Only the amplitude ratio changes.</figcaption>
+          </figure>
+        </section>
+
+        <section id="honest">
+          <h2><span class="n">02</span>What's new, and what isn't</h2>
+          <p>The multiplexing idea itself is well established. Splitting a channel by frequency is FDM (1910s telephone carriers), a phase per sub-carrier is PSK, and orthogonal sub-carriers separated by a DFT is OFDM, which Wi-Fi, LTE/5G and DSL all use. The paper says so plainly.</p>
+          <p>Our contribution is narrower and testable:</p>
+          <ul>
+            <li>making the phase states <strong>passively</strong>, by switching reactive L/C networks rather than with a DAC or DSP;</li>
+            <li>measuring how analog non-idealities limit the link: component tolerance, network transients, filter Q and instrument noise;</li>
+            <li>comparing a <strong>passive LC receiver</strong> with a <strong>DFT receiver</strong> on the same hardware.</li>
+          </ul>
+          <p class="pull">A tabletop, reactive-element implementation of phase-keyed FDM, and the limits its analog parts set.</p>
+        </section>
+
+        <section id="sim">
+          <h2><span class="n">03</span>Simulate first, predict before measuring</h2>
+          <p>Before touching hardware I built the whole link in numpy and wrote down numerical predictions for each experiment. Bench results get compared against predictions made in advance, not tuned after the fact.</p>
+
+          <figure class="figure wide">
+            <img src="../assets/img/F0c_two_tone_link.png" alt="Two-tone line signal with guard intervals, and received phasors clustering cleanly into lead and lag states" loading="lazy">
+            <figcaption><b>F0c</b>Two analog phase-keyed tones on one wire (grey = guard interval) and the received phasors: 0 errors in 714 bits at 1.33 kbit/s.</figcaption>
+          </figure>
+
+          <h3>Findings that shaped the bench design</h3>
+          <ul>
+            <li><strong>Orthogonality is binary.</strong> With tone spacing Δf·T = 1, DFT crosstalk is at numerical zero (≈ −290 dB). At 1.1 it jumps to −19.7 dB, following the sinc envelope.</li>
+            <li><strong>A trap with free-running oscillators.</strong> If f·(T + guard) isn't an integer, a tone's phase advances every symbol. The receiver has to decode on absolute time, or the guard has to be chosen so that every product is an integer.</li>
+            <li><strong>The instrument is too clean.</strong> The Analog Discovery gives about 75 dB of per-tone SNR, far above the 10–20 dB the link needs. To see the error-rate waterfall, the noise experiments have to inject noise deliberately.</li>
+            <li><strong>The analog receiver's trade-off.</strong> Holding a neighbour's leakage to −20 dB at 1 kHz spacing needs an LC tank with Q ≈ 29. But a high-Q tank rings for longer, which forces longer guard intervals. That is the core trade-off against the DFT receiver.</li>
+          </ul>
+
+          <figure class="figure">
+            <img src="../assets/img/F0b_crosstalk_vs_spacing.png" alt="Crosstalk versus tone spacing" loading="lazy">
+            <figcaption><b>F0b</b>Crosstalk against tone spacing. Integer Δf·T is orthogonal, and anything else leaks.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/img/F0d_ber_vs_snr.png" alt="Bit error rate versus SNR for M-PSK" loading="lazy">
+            <figcaption><b>F0d</b>Monte Carlo bit-error rate against SNR, matching M-PSK theory for M = 2, 4 and 8.</figcaption>
+          </figure>
+        </section>
+
+        <section id="plan">
+          <h2><span class="n">04</span>Hypotheses &amp; experiments</h2>
+          <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Hypothesis</th></tr></thead>
+            <tbody>
+              <tr><td>H1</td><td>A switchable RC or L/C network at its corner frequency gives two phase states 90° ± tolerance apart, matching ±arctan(f/f<sub>c</sub>).</td></tr>
+              <tr><td>H2</td><td>With Δf = k/T, a DFT receiver recovers each tone with crosstalk below about −40 dB, limited by noise rather than leakage.</td></tr>
+              <tr><td>H3</td><td>Two analog phase-keyed tones through one wire give zero bit errors in ≥10³ symbols.</td></tr>
+              <tr><td>H4</td><td>Bit-error rate against SNR follows M-PSK theory, and the link fails at a predictable N·M.</td></tr>
+              <tr><td>H5</td><td>A passive LC receiver needs a wider tone spacing than a DFT receiver to reach the same error rate, set by its Q.</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Exp.</th><th>What</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F0</td><td>Full simulation and numerical predictions</td><td><span class="status done">Done</span></td></tr>
+              <tr><td>F1</td><td>Bode/phase sweeps of the lead and lag networks</td><td><span class="status">Next</span></td></tr>
+              <tr><td>F2</td><td>Crosstalk matrix: orthogonal vs non-orthogonal spacing</td><td><span class="status">Planned</span></td></tr>
+              <tr><td>F3</td><td>Two-tone analog link through a summing amp and decoded by DFT</td><td><span class="status">Planned</span></td></tr>
+              <tr><td>F4</td><td>4–16 tones with 2/4/8 phases from the waveform generator</td><td><span class="status">Planned</span></td></tr>
+              <tr><td>F5</td><td>Injected noise: error rate against SNR, LC vs DFT receiver</td><td><span class="status">Planned</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+
+        <section id="review">
+          <h2><span class="n">05</span>Peer review</h2>
+          <p>The project's first part is a formal peer review of my lab partner's own design, a two-lane analog state processor built on LF356 op-amps and an Arduino. I wrote a structured review (strengths, numbered findings and a verdict) and am re-deriving his headline numbers independently from the raw runs, adding the uncertainties the original analysis was missing.</p>
+          <p>The review also proposes a bridge between the two projects: frequency-multiplexed lanes on his board, left as future work in the paper.</p>
+        </section>
+
+        <section id="learned">
+          <h2><span class="n">06</span>What I learned</h2>
+          <ul>
+            <li>Writing predictions down <em>before</em> measuring makes the results far more convincing, and keeps me honest.</li>
+            <li>Being explicit about prior art makes a contribution stronger, not weaker.</li>
+            <li>The interesting physics lives in the non-idealities: transients, Q and noise.</li>
+          </ul>
+          <div class="chips"><span>Signal processing</span><span>Fourier analysis</span><span>Analog circuits</span><span>Pre-registration</span><span>Scientific writing</span></div>
+        </section>
+
+        <nav class="next">
+          <a href="neuralai.html"><span>← Previous</span><strong>Neuron emulation on FPGAs</strong></a>
+          <a href="analog-electronics.html"><span>Next case study →</span><strong>Analog electronics</strong></a>
+        </nav>
+      </article>
+    </div>
+
+    <footer class="footer"><span>© <span class="year">2026</span> Giancarlo Urselli</span><a href="../index.html#contact">Get in touch →</a></footer>
+  </main>
+  <script src="../main.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giancarlo Urselli</title>
+  <meta name="description" content="Giancarlo Urselli: physics at UC Berkeley. Simulation, controls and embedded systems engineer building physics, GNC and firmware stacks end to end.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">Giancarlo Urselli</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">≡</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div>
+        <p class="kicker">Physics · UC Berkeley · Class of 2027</p>
+        <h1>Engineering where the <em>maths</em> meets the hardware.</h1>
+        <p class="lede">I'm Giancarlo, a simulation, controls and embedded-systems engineer. I build physics models, guidance and control, and firmware end to end, and I verify that they're right, not just that they run.</p>
+        <div class="cta">
+          <a class="btn solid" href="#work">View selected work</a>
+          <a class="btn" href="mailto:giancarlo.urselli@berkeley.edu">Get in touch</a>
+        </div>
+      </div>
+      <aside class="now" aria-label="Currently">
+        <h2><span class="pulse"></span>Currently</h2>
+        <ul>
+          <li><b>SurgeMarine</b>Architecting a 6-DOF simulation stack for an autonomous underwater vehicle.</li>
+          <li><b>Research</b>Phase-keyed multi-tone signalling with passive L/C networks, written up as a paper.</li>
+          <li><b>Building</b>A decision-support product for robotics teams (stealth, solo, in production).</li>
+        </ul>
+      </aside>
+    </section>
+
+    <dl class="credentials">
+      <div><dt>UC Berkeley</dt><dd>B.A. Physics, exp. May 2027</dd></div>
+      <div><dt>SurgeMarine</dt><dd>Simulation / Systems Engineer</dd></div>
+      <div><dt>CERN · LHCb</dt><dd>Research Assistant</dd></div>
+      <div><dt>Harrow · 5/184</dt><dd>Harrow Scholar, UK judo champion</dd></div>
+    </dl>
+
+    <!-- ============ SELECTED WORK ============ -->
+    <section class="section" id="work">
+      <div class="section-head">
+        <h2><span class="num">01</span>Selected work</h2>
+        <p>The projects with the most depth, in order of priority. Each one opens a full case study: the problem, what I built, the results, and what I learned.</p>
+      </div>
+
+      <a class="feature reveal" href="work/whiplash.html">
+        <div class="feature-body">
+          <div class="feature-meta"><span class="idx">01 · Industry</span><span>2026 – present</span></div>
+          <h3>Whiplash: a 6-DOF simulator for an autonomous underwater vehicle</h3>
+          <p class="org">SurgeMarine · Simulation / Systems Engineer</p>
+          <p class="sum">A closed-loop software-in-the-loop stack, so guidance and control can be tested before a hull is wet. Four tools, one interface spec, and one source of physical truth.</p>
+          <ul>
+            <li>Found and fixed two sign errors in a standard hydrodynamics toolbox</li>
+            <li>Custom Lua fin mixer for authority no stock ArduPilot mixer provides</li>
+            <li>Validated against the DARPA SUBOFF benchmark</li>
+          </ul>
+          <span class="link-arrow">Read the case study</span>
+        </div>
+        <div class="feature-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 260" width="100%" style="max-width:420px">
+            <g font-family="Newsreader, serif" font-size="15" fill="currentColor">
+              <rect x="10" y="10" width="160" height="58" fill="none" stroke="currentColor" opacity=".9"/><text x="90" y="36" text-anchor="middle">Physics</text><text x="90" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" opacity=".6">MATLAB/Simulink</text>
+              <rect x="190" y="10" width="160" height="58" fill="none" stroke="currentColor" opacity=".9"/><text x="270" y="36" text-anchor="middle">Autopilot</text><text x="270" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" opacity=".6">ArduPilot SITL · Lua</text>
+              <rect x="10" y="192" width="160" height="58" fill="none" stroke="currentColor" opacity=".9"/><text x="90" y="218" text-anchor="middle">Guidance</text><text x="90" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" opacity=".6">Python</text>
+              <rect x="190" y="192" width="160" height="58" fill="none" stroke="currentColor" opacity=".9"/><text x="270" y="218" text-anchor="middle">Visualiser</text><text x="270" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" opacity=".6">Unity HDRP</text>
+              <rect x="10" y="118" width="340" height="24" fill="currentColor"/>
+              <text x="180" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--bg)" letter-spacing="1">UDP · INTERFACE-CONTROL SPEC</text>
+              <path d="M90 68v50M270 68v50M90 142v50M270 142v50" stroke="currentColor"/>
+            </g>
+          </svg>
+        </div>
+      </a>
+
+      <a class="feature reverse reveal" href="work/neuralai.html">
+        <div class="feature-body">
+          <div class="feature-meta"><span class="idx">02 · Industry</span><span>2025</span></div>
+          <h3>Neuron emulation on FPGAs</h3>
+          <p class="org">NeuralAI Technologies · FPGA / Technical Intern → Part-time</p>
+          <p class="sum">Moved real-time neuron emulation off a Raspberry Pi and onto dedicated hardware, and improved the test loop around it. I also worked with the CEO on partnerships.</p>
+          <dl class="stats">
+            <div><dt>3</dt><dd>neuron models deployed on hardware</dd></div>
+            <div><dt>~20%</dt><dd>faster hardware debugging</dd></div>
+            <div><dt>2</dt><dd>prospective collaborations closed</dd></div>
+          </dl>
+          <span class="link-arrow">Read the case study</span>
+        </div>
+        <div class="feature-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 250" width="100%" style="max-width:420px">
+            <g font-family="Newsreader, serif" font-size="15" fill="currentColor">
+              <rect x="20" y="10" width="320" height="44" fill="none" stroke="currentColor"/><text x="180" y="38" text-anchor="middle">Software emulator · Python</text>
+              <rect x="20" y="102" width="150" height="44" fill="none" stroke="currentColor"/><text x="95" y="130" text-anchor="middle">ARTY Z7 FPGA</text>
+              <rect x="190" y="102" width="150" height="44" fill="none" stroke="currentColor"/><text x="265" y="130" text-anchor="middle">NeuroShield</text>
+              <rect x="20" y="194" width="320" height="44" fill="currentColor"/><text x="180" y="222" text-anchor="middle" fill="var(--bg)">Raspberry Pi host · GPIO</text>
+              <path d="M95 54v48M265 54v48M95 146v48M265 146v48" stroke="currentColor"/>
+              <text x="104" y="82" font-family="JetBrains Mono, monospace" font-size="9" opacity=".6">Vivado · Vitis</text>
+            </g>
+          </svg>
+        </div>
+      </a>
+
+      <a class="feature reveal" href="work/phase-keyed-signalling.html">
+        <div class="feature-body">
+          <div class="feature-meta"><span class="idx">03 · Research</span><span>2026 · in progress</span></div>
+          <h3>Phase-keyed multi-tone signalling with passive L/C networks</h3>
+          <p class="org">UC Berkeley · Physics 111A final project, written up as a paper</p>
+          <p class="sum">Sending data as a sum of tones whose phases are set by capacitors and inductors, then separating them with a DFT. Simulated first, with predictions pre-registered before any bench data.</p>
+          <ul>
+            <li>Simulated link: 0 errors in 714 bits at 1.33 kbit/s</li>
+            <li>Five testable hypotheses, six experiments, honest about prior art</li>
+            <li>Includes a peer review of a partner's analog processor</li>
+          </ul>
+          <span class="link-arrow">Read the case study</span>
+        </div>
+        <div class="feature-visual"><img src="assets/img/F0c_two_tone_link.png" alt="Simulated two-tone line signal and received phasors with zero bit errors"></div>
+      </a>
+
+      <div class="feature-row">
+        <a class="feature compact reveal" href="work/analog-electronics.html">
+          <div class="feature-body">
+            <div class="feature-meta"><span class="idx">04 · Lab series</span><span>Fall 2026</span></div>
+            <h3>Analog electronics, built and automated</h3>
+            <p class="org">Physics 111A · Labs 6–9</p>
+            <p class="sum">An AM radio receiver, op-amp and transistor circuits, and a scripted, reproducible measurement pipeline behind every number.</p>
+            <dl class="stats">
+              <div><dt>4</dt><dd>labs</dd></div>
+              <div><dt>29</dt><dd>problems, each with its own analysis</dd></div>
+              <div><dt>1</dt><dd>command rebuilds each report</dd></div>
+            </dl>
+            <span class="link-arrow">Read the case study</span>
+          </div>
+        </a>
+        <a class="feature compact reveal" href="work/connect-catalogue.html">
+          <div class="feature-body">
+            <div class="feature-meta"><span class="idx">05 · Personal tool</span><span>2026</span></div>
+            <h3>Connect Catalogue</h3>
+            <p class="org">Designed and built for my own use</p>
+            <p class="sum">A private, encrypted catalogue of my network, with an AI agent that finds the right people by context ("who could help with X?"), not just by tags.</p>
+            <dl class="stats">
+              <div><dt>2</dt><dd>devices: Mac hub + iPhone</dd></div>
+              <div><dt>5</dt><dd>ways to add a person</dd></div>
+              <div><dt>0</dt><dd>data leaves the Mac unasked</dd></div>
+            </dl>
+            <span class="link-arrow">Read the case study</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <div class="section-head">
+        <h2><span class="num">02</span>Experience</h2>
+        <p>Research, engineering and business roles across four countries.</p>
+      </div>
+      <div class="rows">
+        <a class="row reveal" href="work/whiplash.html">
+          <span class="when">May 2026 – present</span>
+          <h3>SurgeMarine<span class="sub">Simulation / Systems Engineer · Netherlands</span></h3>
+          <p>Architected Whiplash, a 6-DOF AUV simulation stack across Simulink, ArduPilot SITL, Unity and Python.</p>
+          <span class="go">Case study →</span>
+        </a>
+        <a class="row reveal" href="work/neuralai.html">
+          <span class="when">May – Dec 2025</span>
+          <h3>NeuralAI Technologies<span class="sub">FPGA / Technical Intern → Part-time · San Francisco</span></h3>
+          <p>Accelerated neuron emulation on ARTY Z7 and NeuroShield FPGAs. Supported the CEO on partnerships.</p>
+          <span class="go">Case study →</span>
+        </a>
+        <div class="row reveal">
+          <span class="when">Jul – Aug 2024</span>
+          <h3>Kernix Software<span class="sub">Business Development &amp; Operations · Paris</span></h3>
+          <p>Helped raise customer retention 15% by improving clients' workflows for data-mining products. Benchmarked competitors to inform go-to-market.</p>
+          <span class="go"></span>
+        </div>
+        <div class="row reveal">
+          <span class="when">Dec 2022 – Feb 2023</span>
+          <h3>CERN · LHCb Collaboration<span class="sub">Research Assistant · Geneva</span></h3>
+          <p>"Lepton Universality in Beauty-Quark Decay": analysed B-meson decay data for matter/antimatter asymmetry in Python, Jupyter and ROOT.</p>
+          <span class="go"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MORE PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <h2><span class="num">03</span>More projects</h2>
+        <p>Team builds, coursework and self-directed work.</p>
+      </div>
+      <div class="rows">
+        <div class="row reveal">
+          <span class="when">2026 – present</span>
+          <h3>Decision-support for robotics teams<span class="sub">Startup · stealth · solo build</span></h3>
+          <p>Helps robotics teams judge whether an outside component fits their system, with cited evidence. Taken from customer discovery to a production deployment with CI, security gating and an evaluation harness.<span class="tag-line">Python · Postgres · LLMs · CI/CD</span></p>
+          <span class="go"></span>
+        </div>
+        <div class="row reveal">
+          <span class="when">Sep – Dec 2024</span>
+          <h3>VTOL @ Berkeley<span class="sub">Mechanical engineering team · &lt;5% acceptance</span></h3>
+          <p>Helped extend battery life 28% on a human-carrying drone prototype capable of ~10-minute manned flight. Researched battery trade-offs and airframe materials.<span class="tag-line">Batteries · Airframes · Prototyping</span></p>
+          <span class="go"></span>
+        </div>
+        <div class="row reveal">
+          <span class="when">Spring 2026</span>
+          <h3>Data structures in Java<span class="sub">CS61B · coursework &amp; team project</span></h3>
+          <p>Deques from scratch, percolation with union-find, NGordnet (a WordNet graph plus n-gram time series behind a web server), and a team-built procedurally generated world with save/load.<span class="tag-line">Java · Graphs · Union-find · Procedural generation</span></p>
+          <span class="go"></span>
+        </div>
+        <div class="row reveal">
+          <span class="when">Ongoing</span>
+          <h3>C++ for embedded systems<span class="sub">Self-directed</span></h3>
+          <p>Building C++ fluency for real-time work: RAII, move semantics and state machines, with MISRA C++ and DO-178C conventions in mind.<span class="tag-line">C++ · RAII · FSMs</span></p>
+          <span class="go"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BACKGROUND ============ -->
+    <section class="section" id="background">
+      <div class="section-head">
+        <h2><span class="num">04</span>Background</h2>
+        <p>Education, leadership and life outside work.</p>
+      </div>
+      <div class="cols">
+        <div class="reveal"><h3>UC Berkeley</h3><p class="sub">B.A. Physics · 2023 – 2027</p><p>Programming in Physics, Linear Algebra, Complex Analysis, Quantum Mechanics, Electromagnetism, Thermodynamics.</p></div>
+        <div class="reveal"><h3>Harrow School</h3><p class="sub">Harrow Scholar · 2018 – 2023</p><p>Ranked 5/184. A-levels in Maths, Physics, Latin, Philosophy &amp; Theology and Italian. Founded a student society and led the Philanthropy Project.</p></div>
+        <div class="reveal"><h3>Hoover Institution</h3><p class="sub">Stanford · Aug 2025</p><p>Summer Policy Boot Program.</p></div>
+        <div class="reveal"><h3>ItaClub @ Berkeley</h3><p class="sub">Founding member · Events &amp; Ops lead</p><p>Run the events team on the exec board: cultural, social and professional events. Raised ~$1,000 for charity.</p></div>
+        <div class="reveal"><h3>EShareLife Foundation</h3><p class="sub">Fundraising · London · 2023</p><p>Raised $20,000 for education and healthcare in Sub-Saharan Africa by organising the 6th annual gala for 100+ guests.</p></div>
+        <div class="reveal"><h3>Languages &amp; sport</h3><p class="sub">EN · IT · RU · FR · Latin · Greek</p><p>Native English and Italian, fluent Russian. Judo black belt and former UK National Champion. Rugby, sailing, skiing.</p></div>
+      </div>
+
+      <div class="cols" style="margin-top:56px">
+        <div class="reveal"><h3>Engineering</h3><p class="sub">Embedded · simulation</p><p>FPGA (ARTY Z7, NeuroShield), Vivado, Vitis, ArduPilot / SITL, MATLAB/Simulink, Unity HDRP, ROOT, Analog Discovery.</p></div>
+        <div class="reveal"><h3>Software</h3><p class="sub">Languages · tooling</p><p>Python, C++, C#, Java, Lua, JavaScript/Node. Git, CI/CD, Postgres, LaTeX, AI agents &amp; MCP.</p></div>
+        <div class="reveal"><h3>Methods</h3><p class="sub">How I work</p><p>6-DOF dynamics &amp; GNC, numerical methods, signal processing, UDP/MAVLink interfaces, state machines, reproducible analysis.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact-card">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Let's build something that works the first time.</h2>
+          <p>Open to internships and roles in simulation, controls, embedded systems and hardware-adjacent software. My résumé is available on request.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:giancarlo.urselli@berkeley.edu">giancarlo.urselli@berkeley.edu <span>Email</span></a>
+          <a href="https://www.linkedin.com/in/giancarlo-urselli-1956a5288" target="_blank" rel="noopener">linkedin.com/in/giancarlo-urselli <span>LinkedIn</span></a>
+          <a href="https://github.com/gcUrs" target="_blank" rel="noopener">github.com/gcUrs <span>GitHub</span></a>
+          <a href="https://github.com/giancarlursel-alt" target="_blank" rel="noopener">github.com/giancarlursel-alt <span>GitHub</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>© <span class="year">2026</span> Giancarlo Urselli</span><span>Berkeley, CA</span></footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

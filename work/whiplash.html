@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whiplash · Giancarlo Urselli</title>
+  <meta name="description" content="Case study: Whiplash, a closed-loop 6-DOF simulation stack for an autonomous underwater vehicle, built at SurgeMarine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Giancarlo Urselli</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#background">Background</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">≡</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#work">← Selected work</a> &nbsp;/&nbsp; 01</p>
+
+    <section class="cs-hero">
+      <div>
+        <p class="kicker">Case study · Industry</p>
+        <h1>Whiplash</h1>
+        <p class="lede">A closed-loop, high-fidelity 6-DOF simulation stack for a REMUS-100-class autonomous underwater vehicle, so guidance and control can be developed and tested before a hull is wet.</p>
+      </div>
+      <dl class="glance">
+        <div><dt>Company</dt><dd>SurgeMarine</dd></div>
+        <div><dt>Role</dt><dd>Simulation / Systems Engineer</dd></div>
+        <div><dt>Period</dt><dd>May 2026 – present</dd></div>
+        <div><dt>Where</dt><dd>Netherlands, onsite → remote</dd></div>
+        <div><dt>Stack</dt><dd>MATLAB/Simulink · ArduPilot SITL · Lua · Python · Unity HDRP · MAVLink/UDP</dd></div>
+      </dl>
+    </section>
+
+    <dl class="metrics">
+      <div><dt>6-DOF</dt><dd>vehicle dynamics in one physics authority</dd></div>
+      <div><dt>4</dt><dd>subsystems on one locked interface spec</dd></div>
+      <div><dt>2</dt><dd>sign errors fixed in a standard toolbox</dd></div>
+      <div><dt>1</dt><dd>root cause behind a cluster of autopilot failures</dd></div>
+    </dl>
+
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#challenge">The challenge</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#physics">Getting the physics right</a></li>
+          <li><a href="#control">Guidance &amp; control</a></li>
+          <li><a href="#debugging">Debugging the integration</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <section id="challenge">
+          <h2><span class="n">01</span>The challenge</h2>
+          <p>Testing an autonomous underwater vehicle in the water is slow, expensive and risky. The team needed a simulator good enough to develop guidance and control against: realistic hydrodynamics, wired to the same autopilot software the real vehicle runs.</p>
+          <p>An earlier prototype computed physics in more than one place, and the engines slowly drifted out of calibration with each other. Any new stack had to fix that structurally, not by retuning.</p>
+        </section>
+
+        <section id="architecture">
+          <h2><span class="n">02</span>Architecture: one authority per job</h2>
+          <p>I re-architected the simulation around a strict separation of authority. Each subsystem owns exactly one thing, and they talk only through a UDP interface-control spec that I locked, so each part can be built and tested on its own.</p>
+
+          <figure class="diagram">
+            <svg viewBox="0 0 720 300" role="img" aria-labelledby="archTitle">
+              <title id="archTitle">Whiplash architecture: four subsystems connected by a UDP bus</title>
+              <rect class="box" x="10" y="10" width="160" height="78"/><text class="t" x="90" y="42" text-anchor="middle">Physics</text><text class="s" x="90" y="62" text-anchor="middle">MATLAB / Simulink</text><text class="s" x="90" y="77" text-anchor="middle">owns vehicle dynamics</text>
+              <rect class="box" x="190" y="10" width="160" height="78"/><text class="t" x="270" y="42" text-anchor="middle">Autopilot</text><text class="s" x="270" y="62" text-anchor="middle">ArduPilot SITL + Lua</text><text class="s" x="270" y="77" text-anchor="middle">owns control</text>
+              <rect class="box" x="370" y="10" width="160" height="78"/><text class="t" x="450" y="42" text-anchor="middle">Navigation</text><text class="s" x="450" y="62" text-anchor="middle">Python</text><text class="s" x="450" y="77" text-anchor="middle">owns guidance &amp; paths</text>
+              <rect class="box" x="550" y="10" width="160" height="78"/><text class="t" x="630" y="42" text-anchor="middle">Visualiser</text><text class="s" x="630" y="62" text-anchor="middle">Unity HDRP</text><text class="s" x="630" y="77" text-anchor="middle">display only</text>
+              <rect class="bus" x="10" y="128" width="700" height="28"/><text class="bus-t" x="360" y="146" text-anchor="middle">UNIFIED UDP TRANSPORT · LOCKED INTERFACE-CONTROL SPEC</text>
+              <line class="ln" x1="90" y1="88" x2="90" y2="128"/><line class="ln" x1="270" y1="88" x2="270" y2="128"/><line class="ln" x1="450" y1="88" x2="450" y2="128"/><line class="ln" x1="630" y1="88" x2="630" y2="128"/>
+              <rect class="box alt" x="130" y="206" width="460" height="70"/><text class="t" x="360" y="236" text-anchor="middle">Validation</text><text class="s" x="360" y="256" text-anchor="middle">DARPA SUBOFF benchmark · de Barros / DATCOM vs stock MSS</text>
+              <line class="ln dash" x1="360" y1="156" x2="360" y2="206"/>
+            </svg>
+            <figcaption>Physics lives in exactly one place. The autopilot receives guidance and never writes back into the physics, and Unity is a pure display.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Simulink is the single physics authority.</strong> It owns the vehicle dynamics and provides the ground-truth initial state. This removed the calibration drift inherited from the earlier prototype.</li>
+            <li><strong>ArduPilot SITL runs in lockstep</strong> with the physics model through a custom JSON/UDP interface layer, closing the loop without any hardware.</li>
+            <li><strong>Unity (HDRP) became a calibrated visualiser only</strong>, and Python owns navigation and path logic.</li>
+          </ul>
+        </section>
+
+        <section id="physics">
+          <h2><span class="n">03</span>Getting the physics right</h2>
+          <p>The physics model builds on the Fossen MSS marine-vehicle framework, a widely used reference. I didn't take it on trust.</p>
+          <h3>Benchmarking against SUBOFF</h3>
+          <p>I benchmarked bare-hull hydrodynamics against the DARPA SUBOFF reference. A de Barros / DATCOM force formulation matched the quasi-static (open-loop) data more closely than the stock MSS bare-hull model.</p>
+          <h3>Two sign errors in a standard routine</h3>
+          <p>In the toolbox's strip-theory cross-flow-drag routine, I found and corrected two sign errors: a vertical strip-velocity term and an inverted pitch moment. Both stayed hidden in symmetric test cases, where the errors cancel, but corrupted asymmetric, variable-profile integration. The simulation ran without complaint while silently producing wrong results.</p>
+          <p class="pull">"It runs" is not the same as "it's correct". The model we ship is derived from the reference, not merely reused from it.</p>
+        </section>
+
+        <section id="control">
+          <h2><span class="n">04</span>Guidance &amp; control</h2>
+          <h3>A mixer ArduPilot doesn't have</h3>
+          <p>The vehicle uses four independently addressed cruciform fins. ArduPilot's native mixers can't produce simultaneous yaw and roll authority from that layout: an elevon mix gives roll and pitch, and a V-tail mix gives pitch and yaw. So I designed a custom two-script Lua solution that runs downstream of all standard mixing:</p>
+          <ul>
+            <li><code>whiplash_depth.lua</code> owns the thruster and depth control.</li>
+            <li><code>whiplash_mixer.lua</code> owns the four-fin cruciform mix. It replaced an earlier ganged-pair design and ArduPilot's default TECS loops.</li>
+          </ul>
+          <h3>Line-of-sight guidance</h3>
+          <p>In Python I implemented line-of-sight guidance for heading, depth and RPM, verified by built-in self-tests before it ever drives the autopilot.</p>
+        </section>
+
+        <section id="debugging">
+          <h2><span class="n">05</span>Debugging the integration</h2>
+          <p>Integrating four tools across Windows, WSL2 and a simulated network produced failures that compounded and masked each other. I isolated them one variable at a time:</p>
+          <ul>
+            <li><strong>Degrees versus radians.</strong> A unit mismatch in the sensor feed to ArduPilot's EKF showed up as three unrelated-looking symptoms: lane switching, roll/pitch inconsistency and altitude runaways. All three traced back to that single cause.</li>
+            <li><strong>A silent firewall.</strong> WSL2's Hyper-V firewall routing was quietly dropping simulator traffic. I told it apart from ordinary Windows Defender behaviour and fixed the routing.</li>
+            <li><strong>Stale sockets.</strong> Hard-killed sessions left UDP ports bound and caused conflicts on restart.</li>
+          </ul>
+          <p>Alongside the core stack I supported other teams with buoyancy and mode-transition calculations and sensor trade studies.</p>
+        </section>
+
+        <section id="learned">
+          <h2><span class="n">06</span>What I learned</h2>
+          <ul>
+            <li><strong>Architecture is a correctness tool.</strong> Giving each subsystem exactly one job removed a whole class of drift bugs.</li>
+            <li><strong>Read code critically, not literally.</strong> Symmetric tests can hide asymmetric errors.</li>
+            <li><strong>Write down what failed, too.</strong> I kept handoff documents recording locked decisions, silent failure modes and negative knowledge, so the work survives context loss and transfers cleanly to teammates.</li>
+          </ul>
+          <p>Next areas I'm growing into: formal requirement traceability, and taking the loop from SITL to hardware-in-the-loop with bench confirmation of channel mappings and mix signs.</p>
+          <div class="chips"><span>6-DOF dynamics</span><span>GNC</span><span>SITL</span><span>Control allocation</span><span>Interface control</span><span>Verification</span></div>
+        </section>
+
+        <nav class="next">
+          <a href="../index.html#work"><span>← Back</span><strong>All work</strong></a>
+          <a href="neuralai.html"><span>Next case study →</span><strong>Neuron emulation on FPGAs</strong></a>
+        </nav>
+      </article>
+    </div>
+
+    <footer class="footer"><span>© <span class="year">2026</span> Giancarlo Urselli</span><a href="../index.html#contact">Get in touch →</a></footer>
+  </main>
+  <script src="../main.js"></script>
+</body>
+</html>

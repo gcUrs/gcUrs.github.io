@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuron emulation on FPGAs · Giancarlo Urselli</title>
+  <meta name="description" content="Case study: accelerating real-time neuron emulation on ARTY Z7 and NeuroShield FPGAs at NeuralAI Technologies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Giancarlo Urselli</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#background">Background</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">≡</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#work">← Selected work</a> &nbsp;/&nbsp; 02</p>
+
+    <section class="cs-hero">
+      <div>
+        <p class="kicker">Case study · Industry</p>
+        <h1>Neuron emulation on FPGAs</h1>
+        <p class="lede">Moving real-time neuron emulation from software on a Raspberry Pi onto dedicated FPGA hardware, speeding up the debugging loop around it, and helping the CEO find the partners to take it further.</p>
+      </div>
+      <dl class="glance">
+        <div><dt>Company</dt><dd>NeuralAI Technologies, Inc.</dd></div>
+        <div><dt>Role</dt><dd>FPGA / Technical Intern → Part-time</dd></div>
+        <div><dt>Period</dt><dd>May – Dec 2025</dd></div>
+        <div><dt>Where</dt><dd>San Francisco, CA</dd></div>
+        <div><dt>Stack</dt><dd>Python · Vivado · Vitis · ARTY Z7 · NeuroShield · Raspberry Pi · GPIO</dd></div>
+      </dl>
+    </section>
+
+    <dl class="metrics">
+      <div><dt>3</dt><dd>distinct neuron models deployed and tested on hardware</dd></div>
+      <div><dt>~20%</dt><dd>higher hardware-debugging throughput</dd></div>
+      <div><dt>2</dt><dd>prospective AI-hardware collaborations closed</dd></div>
+      <div><dt>2</dt><dd>sides of the company: R&amp;D and business</dd></div>
+    </dl>
+
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#context">Context</a></li>
+          <li><a href="#emulator">From emulator to understanding</a></li>
+          <li><a href="#hardware">Onto the hardware</a></li>
+          <li><a href="#loop">Fixing the test loop</a></li>
+          <li><a href="#business">The business side</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <section id="context">
+          <h2><span class="n">01</span>Context</h2>
+          <p>NeuralAI builds products around neuromorphic chips: hardware neurons that learn and recognise patterns directly in silicon. Emulating those neurons in software on a Raspberry Pi was too slow for real time. The company needed the models running on dedicated hardware, and a faster way to debug that hardware.</p>
+          <p>I joined in a hybrid technical and business role, and moved deeper into the hardware work over the summer before continuing part-time into the autumn.</p>
+        </section>
+
+        <section id="emulator">
+          <h2><span class="n">02</span>From emulator to understanding</h2>
+          <p>I started by learning how the CM1K neurochip family works: banks of pattern-recognition neurons (RBF and KNN classifiers) that learn from examples. To get hands-on quickly, I found an open-source software emulator of the chip. It needed extensive debugging before it would run, and fixing it was the fastest way to learn the chip's behaviour.</p>
+          <p>With the emulator working, I ran it against standard datasets (handwritten digits from MNIST, Iris, Mushroom, and a face database) to see how the neuron models behave before touching hardware.</p>
+        </section>
+
+        <section id="hardware">
+          <h2><span class="n">03</span>Onto the hardware</h2>
+          <figure class="diagram">
+            <svg viewBox="0 0 720 230" role="img" aria-labelledby="hwTitle">
+              <title id="hwTitle">Hardware path: Python emulator, ARTY Z7 FPGA and NeuroShield, connected to a Raspberry Pi host</title>
+              <rect class="box" x="10" y="10" width="700" height="52"/><text class="t" x="360" y="34" text-anchor="middle">Software reference</text><text class="s" x="360" y="52" text-anchor="middle">Python CM1K emulator · datasets · expected outputs</text>
+              <rect class="box" x="10" y="100" width="340" height="52"/><text class="t" x="180" y="124" text-anchor="middle">ARTY Z7 FPGA</text><text class="s" x="180" y="142" text-anchor="middle">Vivado (hardware) · Vitis (software)</text>
+              <rect class="box" x="370" y="100" width="340" height="52"/><text class="t" x="540" y="124" text-anchor="middle">NeuroShield</text><text class="s" x="540" y="142" text-anchor="middle">board with hardware neuron models</text>
+              <rect class="bus" x="10" y="190" width="700" height="30"/><text class="bus-t" x="360" y="209" text-anchor="middle">RASPBERRY PI HOST · GPIO</text>
+              <line class="ln" x1="180" y1="62" x2="180" y2="100"/><line class="ln" x1="540" y1="62" x2="540" y2="100"/><line class="ln" x1="180" y1="152" x2="180" y2="190"/><line class="ln" x1="540" y1="152" x2="540" y2="190"/>
+            </svg>
+            <figcaption>The software emulator served as the reference, and the FPGA and NeuroShield took over the real-time work.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>ARTY Z7.</strong> I learned FPGA development from scratch in Vivado and Vitis, then worked directly with GPIO interfaces to move data between the board and the host.</li>
+            <li><strong>NeuroShield.</strong> I connected the NeuroShield board to the Raspberry Pi and integrated it with the rest of the system.</li>
+            <li><strong>Three models.</strong> I deployed and tested three distinct neuron models on the hardware, checking them against the software reference.</li>
+          </ul>
+        </section>
+
+        <section id="loop">
+          <h2><span class="n">04</span>Fixing the test loop</h2>
+          <p>Hardware progress was limited as much by the process around the chip as by the chip itself: how tests were run, recorded and handed between R&amp;D and product. I refined those test-and-coordination workflows, which raised hardware-debugging throughput by about <strong>20%</strong>.</p>
+          <p class="pull">The fastest speed-up often isn't in the silicon. It's in how quickly a team can see what went wrong.</p>
+        </section>
+
+        <section id="business">
+          <h2><span class="n">05</span>The business side</h2>
+          <p>In parallel I worked directly with the CEO:</p>
+          <ul>
+            <li><strong>Partnership scouting.</strong> I identified companies whose products and goals fit NeuralAI's solutions, including for an ongoing sensor-related project, and researched their leadership.</li>
+            <li><strong>Competitive analysis</strong> of the AI-hardware landscape.</li>
+            <li><strong>Technical communications.</strong> I drafted outreach to prospective partners and coordinated meetings.</li>
+          </ul>
+          <p>That work helped close <strong>two prospective AI-hardware collaborations</strong>.</p>
+        </section>
+
+        <section id="learned">
+          <h2><span class="n">06</span>What I learned</h2>
+          <ul>
+            <li>How to get productive in an unfamiliar hardware toolchain quickly, by getting a software reference working first.</li>
+            <li>How a startup actually operates and scales, and how to translate between the engineering and commercial sides.</li>
+            <li>That clear written communication matters as much in partner outreach as it does in a lab notebook.</li>
+          </ul>
+          <div class="chips"><span>FPGA</span><span>Neuromorphic hardware</span><span>Embedded Python</span><span>GPIO</span><span>Partnerships</span></div>
+        </section>
+
+        <nav class="next">
+          <a href="whiplash.html"><span>← Previous</span><strong>Whiplash</strong></a>
+          <a href="phase-keyed-signalling.html"><span>Next case study →</span><strong>Phase-keyed signalling</strong></a>
+        </nav>
+      </article>
+    </div>
+
+    <footer class="footer"><span>© <span class="year">2026</span> Giancarlo Urselli</span><a href="../index.html#contact">Get in touch →</a></footer>
+  </main>
+  <script src="../main.js"></script>
+</body>
+</html>

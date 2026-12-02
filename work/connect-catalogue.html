@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect Catalogue · Giancarlo Urselli</title>
+  <meta name="description" content="Case study: Connect Catalogue, a private, encrypted catalogue of a personal network with an AI agent that searches by context.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Giancarlo Urselli</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#background">Background</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">≡</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#work">← Selected work</a> &nbsp;/&nbsp; 05</p>
+
+    <section class="cs-hero">
+      <div>
+        <p class="kicker">Case study · Personal tool</p>
+        <h1>Connect Catalogue</h1>
+        <p class="lede">I meet a lot of people and was forgetting the useful ones. So I designed and built a private, encrypted catalogue of my network, with an AI agent that can answer "who could help with this?" from context, not just from tags.</p>
+      </div>
+      <dl class="glance">
+        <div><dt>Type</dt><dd>Personal tool, designed and built solo</dd></div>
+        <div><dt>Period</dt><dd>Nov 2026 – present</dd></div>
+        <div><dt>Platforms</dt><dd>Mac (hub) · iPhone (home-screen web app)</dd></div>
+        <div><dt>Stack</dt><dd>Node.js · encrypted local vault · MCP server · Claude Code · Tailscale</dd></div>
+        <div><dt>Scale</dt><dd>~200 contacts to start, ~10 new a month</dd></div>
+      </dl>
+    </section>
+
+    <dl class="metrics">
+      <div><dt>Local</dt><dd>encrypted vault that only I can open</dd></div>
+      <div><dt>5</dt><dd>ways to add a person, from any device</dd></div>
+      <div><dt>3 h</dt><dd>cycle for the automatic research queue</dd></div>
+      <div><dt>0</dt><dd>web lookups unless I explicitly ask</dd></div>
+    </dl>
+
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#principles">Design principles</a></li>
+          <li><a href="#system">How it works</a></li>
+          <li><a href="#decisions">Decisions worth noting</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <section id="problem">
+          <h2><span class="n">01</span>The problem</h2>
+          <p>Contacts apps store names and numbers. They don't remember why someone matters, what they're good at, or who could help with the problem I have today. LinkedIn knows who people are, but not what I know about them.</p>
+          <p>I wanted one place that holds both, and that I can query in plain English: "Who could help me raise a seed round for a health-tech startup?", "Who can introduce me to that firm?", "Who should I reconnect with?"</p>
+        </section>
+
+        <section id="principles">
+          <h2><span class="n">02</span>Design principles</h2>
+          <ul>
+            <li><strong>Private by default.</strong> The database is encrypted locally and only I can open it. Nothing is researched unless I explicitly ask.</li>
+            <li><strong>Search-first and calm.</strong> The interface is a search bar first and as uncluttered as possible.</li>
+            <li><strong>Everything happens inside the app.</strong> No copying and pasting into a chat window.</li>
+            <li><strong>Backend before polish.</strong> Get the data model and privacy right, then iterate on the design.</li>
+          </ul>
+        </section>
+
+        <section id="system">
+          <h2><span class="n">03</span>How it works</h2>
+          <figure class="diagram">
+            <svg viewBox="0 0 720 300" role="img" aria-labelledby="ccTitle">
+              <title id="ccTitle">Connect Catalogue: inputs flow into an encrypted vault on the Mac, reached by the iPhone over Tailscale and by an AI agent through an MCP server</title>
+              <rect class="box" x="10" y="10" width="200" height="132"/><text class="t" x="110" y="38" text-anchor="middle">Ways in</text>
+              <text class="s" x="110" y="62" text-anchor="middle">LinkedIn &amp; vCard import</text><text class="s" x="110" y="80" text-anchor="middle">iPhone share sheet</text><text class="s" x="110" y="98" text-anchor="middle">iPhone Contacts</text><text class="s" x="110" y="116" text-anchor="middle">Browser bookmarklet</text><text class="s" x="110" y="134" text-anchor="middle">Quick-add form</text>
+              <rect class="bus" x="260" y="10" width="200" height="132"/><text class="t" x="360" y="62" text-anchor="middle" style="fill:var(--bg)">Encrypted vault</text><text class="s" x="360" y="84" text-anchor="middle" style="fill:var(--bg);opacity:.75">Mac hub · Node server</text><text class="s" x="360" y="102" text-anchor="middle" style="fill:var(--bg);opacity:.75">one-page PDF per person</text>
+              <rect class="box" x="510" y="10" width="200" height="58"/><text class="t" x="610" y="36" text-anchor="middle">iPhone</text><text class="s" x="610" y="54" text-anchor="middle">web app over Tailscale</text>
+              <rect class="box" x="510" y="84" width="200" height="58"/><text class="t" x="610" y="110" text-anchor="middle">AI agent</text><text class="s" x="610" y="128" text-anchor="middle">Claude Code via MCP</text>
+              <line class="ln" x1="210" y1="76" x2="260" y2="76"/><line class="ln" x1="460" y1="39" x2="510" y2="39"/><line class="ln" x1="460" y1="113" x2="510" y2="113"/>
+              <rect class="box alt" x="260" y="196" width="450" height="76"/><text class="t" x="485" y="224" text-anchor="middle">Research queue</text><text class="s" x="485" y="246" text-anchor="middle">requests from either device · processed every 3 hours</text><text class="s" x="485" y="262" text-anchor="middle">public professional info only · on request only</text>
+              <line class="ln dash" x1="610" y1="142" x2="610" y2="196"/><line class="ln dash" x1="360" y1="142" x2="360" y2="196"/>
+            </svg>
+            <figcaption>The Mac is the hub. The iPhone pairs with a code over a private Tailscale network, and the agent works through a local MCP server rather than an API key built into the app.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Getting people in.</strong> Import from LinkedIn and Contacts, and people found in both are merged. New people can be added from the LinkedIn share sheet, iPhone Contacts, any website via a bookmarklet, or a quick form.</li>
+            <li><strong>Organising.</strong> Lists I create myself (a person can be in many), multi-select, a fixed set of facets, free tags, and groupings the AI suggests.</li>
+            <li><strong>The agent.</strong> Asked for help, it checks for duplicates, researches a person's <em>public</em> professional profile, asks me what only I know, files them and produces a one-page PDF. Asked a question, it gives a ranked shortlist with why each person could help and how to approach them.</li>
+            <li><strong>Reconnecting.</strong> Reminders are only for friends and close friends, not for everyone.</li>
+          </ul>
+        </section>
+
+        <section id="decisions">
+          <h2><span class="n">04</span>Decisions worth noting</h2>
+          <h3>Ratings that don't go stale</h3>
+          <p>My first design scored each person on "business importance". I rejected it, because that score goes stale whenever my own priorities change. Ratings now describe the person durably: <strong>closeness</strong>, <strong>standing</strong> (achievement in their field) and <strong>reach</strong> (how well connected they are). There is also an honest "I don't know what they do" option that can queue research. My current focus can re-order results, but never alters a rating.</p>
+          <p class="pull">Separate facts about the person from facts about my priorities. The first lasts, the second changes every month.</p>
+          <h3>Small UX choices that matter</h3>
+          <p>The rating screen never jumps to the next person on its own after a selection, so mis-taps don't silently rate the wrong person.</p>
+        </section>
+
+        <section id="learned">
+          <h2><span class="n">05</span>What I learned</h2>
+          <ul>
+            <li>Designing for privacy from the start is far easier than adding it later.</li>
+            <li>Agent tools are most useful when they live inside the workflow, through a proper interface (MCP), not as a separate chat.</li>
+            <li>Data models encode assumptions, and the wrong one quietly rots.</li>
+          </ul>
+          <div class="chips"><span>Product design</span><span>Encryption</span><span>Node.js</span><span>MCP</span><span>AI agents</span><span>PWA</span></div>
+        </section>
+
+        <nav class="next">
+          <a href="analog-electronics.html"><span>← Previous</span><strong>Analog electronics</strong></a>
+          <a href="whiplash.html"><span>Back to the start →</span><strong>Whiplash</strong></a>
+        </nav>
+      </article>
+    </div>
+
+    <footer class="footer"><span>© <span class="year">2026</span> Giancarlo Urselli</span><a href="../index.html#contact">Get in touch →</a></footer>
+  </main>
+  <script src="../main.js"></script>
+</body>
+</html>
