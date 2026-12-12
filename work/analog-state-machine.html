@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analog state machine · Giancarlo Urselli</title>
+  <meta name="description" content="Case study: a programmable analog state machine that computes x(t+1) = A x(t) + B u(t) in voltages, built from op amps and JFET switches for the Physics 111A final project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=3">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">Giancarlo Urselli</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#background">Background</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">≡</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../index.html#work">← Selected work</a> &nbsp;/&nbsp; 03</p>
+
+    <section class="cs-hero">
+      <div>
+        <p class="kicker">Case study · Physics 111A final project</p>
+        <h1>A programmable analog state machine</h1>
+        <p class="lede">One breadboard circuit that computes a step of a linear system, x<sub>t+1</sub> = A x<sub>t</sub> + B u<sub>t</sub>, in voltages. Python sets the matrix, and the circuit iterates it to solve equations, oscillate and make decisions, each answer checked against a prediction with a known error.</p>
+      </div>
+      <dl class="glance">
+        <div><dt>Context</dt><dd>UC Berkeley · Physics 111A final project</dd></div>
+        <div><dt>Team</dt><dd>Joint project with a lab partner</dd></div>
+        <div><dt>My part</dt><dd>The physics of each circuit, bottom-up; the oscillator demo; a peer review of the first version</dd></div>
+        <div><dt>Period</dt><dd>Oct – Dec 2026</dd></div>
+        <div><dt>Stack</dt><dd>LF356 op amps · J113 JFETs · Analog Discovery Studio · Arduino · Python</dd></div>
+      </dl>
+    </section>
+
+    <dl class="metrics">
+      <div><dt>0.1 %</dt><dd>accuracy of every programmable weight, after calibration</dd></div>
+      <div><dt>3.9 mV</dt><dd>rms error solving 8 unknowns on two lanes</dd></div>
+      <div><dt>~30×</dt><dd>faster per step across three board versions (67 ms → 2.6 ms)</dd></div>
+      <div><dt>0 wrong</dt><dd>in 169 decisions the board certified with an error bound</dd></div>
+    </dl>
+
+    <div class="cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#objective">The objective</a></li>
+          <li><a href="#circuits">Every lab circuit, one machine</a></li>
+          <li><a href="#loop">One step of the loop</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#evolution">Three versions</a></li>
+          <li><a href="#limits">What doesn't work yet</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <section id="objective">
+          <h2><span class="n">01</span>The objective</h2>
+          <p>Each Physics 111A lab builds one circuit on its own: a summer, a switch, an inverter, a rectifier, a filter. The goal was to make them all work together as <strong>one machine that computes one step of a linear system</strong>, with the matrix set from Python, and to iterate that step to solve real problems.</p>
+          <p>The state x is two voltages. The matrix A is a set of resistor ratios switched in and out by JFETs. The input u is a filtered PWM voltage. Every result had to land inside an error budget we predicted <em>before</em> measuring.</p>
+          <p class="pull">Each weight is accurate to 0.1 %, and every result is checked against a prediction. What limits the machine now is the readout and the breadboard, not the analog circuit.</p>
+        </section>
+
+        <section id="circuits">
+          <h2><span class="n">02</span>Every lab circuit is one part of the machine</h2>
+          <p>My part of the project was the physics of each block, from the component up: why it behaves as it does, and which component values make the error budget work.</p>
+          <div class="table-wrap">
+          <table class="table wrap1">
+            <thead><tr><th>Circuit (lab)</th><th>Equation</th><th>Its job in the machine</th></tr></thead>
+            <tbody>
+              <tr><td>Inverting summer (Op Amps I)</td><td>V<sub>out</sub> = −R<sub>f</sub> Σ V<sub>k</sub>/R<sub>k</sub></td><td>One row of A: a weighted sum</td></tr>
+              <tr><td>J113 switch, PWM gate (JFET 1–2)</td><td>w = D · R<sub>f</sub>/R<sub>k</sub></td><td>Turns a weight on or off; the duty cycle D sets its size</td></tr>
+              <tr><td>Unity inverter (Op Amps I)</td><td>−x about V<sub>REF</sub></td><td>Lets every weight take either sign</td></tr>
+              <tr><td>Precision rectifier (Diodes, Op Amps II)</td><td>Y = max(0, x − x<sub>knee</sub>)</td><td>The nonlinear slot: a hinge</td></tr>
+              <tr><td>Two-stage RC filter (Linear Circuits)</td><td>τ = 2RC/(3 − √5) = 2.6 ms</td><td>Smooths the Arduino PWM into the input u</td></tr>
+              <tr><td>Followers, ADS + Python (Lab 10, Op Amps III)</td><td>v<sub>rms</sub> = e<sub>n</sub>√Δf</td><td>Writes x, sets the switches, reads the answer</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <figure class="figure wide">
+            <img src="../assets/img/asm_schematic_lane.png" alt="Full schematic of one lane: follower, inverter, four JFET-switched weight paths, summer, rectifier hinge, two-stage RC input path and the gate network" loading="lazy">
+            <figcaption><b>Fig. 3</b>The schematic of one lane (lane 2 is identical): a follower and inverter give ±x, four JFET-switched paths set the weights, and the summer adds them with the input u. The gate network for each of the 9 switches is at bottom right.</figcaption>
+          </figure>
+          <h3>Component values as design trade-offs</h3>
+          <ul>
+            <li><strong>Weights.</strong> 10 kΩ and 22 kΩ give weights of 1 and 0.455: far above the JFET's on-resistance, far below the scope's 1 MΩ input, and about 0.1 mA per path. Each PWM count changes a weight by 0.00062.</li>
+            <li><strong>JFET on-resistance.</strong> R<sub>on</sub> ≤ 100 Ω makes each weight up to 1 % low (measured 0.5–0.9 %). Calibrating every switch on its own curve brings it to 0.1 %.</li>
+            <li><strong>Input filter.</strong> Two RC stages of 10 kΩ and 0.1 µF give ripple of about 10<sup>−4</sup>. Settling to 0.01 % needs about 11 time constants, not the usual 5, so the input waits 30 ms.</li>
+            <li><strong>Op-amp speed.</strong> The LF356 settles in about 80 ns, roughly 1 % of one 16 µs PWM period. USB, not the analog circuit, sets the 3 ms step.</li>
+          </ul>
+        </section>
+
+        <section id="loop">
+          <h2><span class="n">03</span>One step of the loop</h2>
+          <figure class="figure wide">
+            <img src="../assets/img/asm_block_diagram.png" alt="Block diagram: Python and the waveform generator write the state, switched weights, an inverter and a diode hinge feed a summing amplifier, and the oscilloscope reading is checked against a prediction before it becomes the next state" loading="lazy">
+            <figcaption><b>Fig. 1</b>One step of the loop, on each of the two lanes. An answer becomes the next state only if it agrees with the prediction; if the error bar is too wide, the machine refuses and stops.</figcaption>
+          </figure>
+          <p>Behind that sits a three-part system: Python on the laptop programs the matrix and checks every answer, the Analog Discovery Studio writes the state and drives the switches, and the breadboard does the arithmetic.</p>
+          <figure class="figure wide">
+            <img src="../assets/img/asm_system_map.png" alt="System map: laptop running Python, the Analog Discovery Studio, the breadboard with two lanes, and an Arduino for the input" loading="lazy">
+            <figcaption><b>Fig. 2</b>Where each part of a pass happens. The blue path is one step of the loop, about 3 ms per pass, limited by USB.</figcaption>
+          </figure>
+        </section>
+
+        <section id="results">
+          <h2><span class="n">04</span>Results</h2>
+          <p>Everything rests on one measurement: each weight is linear in the switch's duty cycle, and calibrating every switch on its own curve takes it from up to 0.9 % off to within 0.1 %.</p>
+          <figure class="figure wide">
+            <img src="../assets/img/asm_weights_vs_duty.png" alt="Measured weight against gate PWM count for every switch on both lanes, and per-switch error before and after calibration" loading="lazy">
+            <figcaption><b>Fig. 4</b>Left: every weight is a straight line in the PWM count, on both lanes. Right: the error of each switch, uncalibrated (circles) and after calibration (bars, within ±0.1 %).</figcaption>
+          </figure>
+          <h3>Solve</h3>
+          <p>Iterating the step until x stops moving gives the fixed point x* = (I − A)<sup>−1</sup> B u. An 8-unknown system on two lanes converged at the predicted rate (0.954 per step) and ended <strong>3.9 mV rms</strong> from the exact answer.</p>
+          <figure class="figure">
+            <img src="../assets/img/asm_solve_convergence.png" alt="RMS error over 8 cells against iteration, falling geometrically and then levelling off; measured weights give a lower floor than nominal resistors" loading="lazy">
+            <figcaption><b>Fig. 5</b>The error falls at the predicted geometric rate, then levels off. Using the measured weights rather than the nominal resistor values lowers the floor by about 4×.</figcaption>
+          </figure>
+
+          <h3>Ring</h3>
+          <p>A rotation-like A oscillates with a period set by its eigenvalues. The measured peaks came at <strong>4.2 and 5.4 steps</strong>, against predicted values of 4.21 and 5.41, and the whole curve stayed within 0.54 mV of the model. I ran this one live in the demo, with the scope drawing the spiral in XY mode.</p>
+          <figure class="figure">
+            <img src="../assets/img/asm_ring_oscillator.png" alt="Response amplitude against drive period: two resonance peaks at the predicted eigenvalue periods, with measured points on the model curve" loading="lazy">
+            <figcaption><b>Fig. 6</b>Driving the coupled oscillator at different periods: the board's measured response (dots) sits on the model, with resonances at the two eigenvalue periods.</figcaption>
+          </figure>
+
+          <h3>Bend and decide</h3>
+          <p>The rectifier adds a hinge with a measured slope of <strong>0.458</strong> (ideal 0.455). With it, the board makes ranking decisions and reports an error bound from the calibrated noise model. If the bound is too wide it refuses rather than guessing: <strong>85 of 85 and 84 of 84</strong> certified decisions were correct.</p>
+          <figure class="figure wide">
+            <img src="../assets/img/asm_hinge.png" alt="Rectifier hinge output against state voltage at four duty cycles: flat below the 2.752 V knee, then a straight line with slope matching the ideal" loading="lazy">
+            <figcaption><b>Fig. 7</b>The nonlinear slot: zero below the knee (2.752 V, set by a potentiometer), then a slope set by the switch's duty cycle, within a few per cent of ideal at every setting.</figcaption>
+          </figure>
+
+          <h3>Bigger programs on the same two lanes</h3>
+          <p>Nothing was added to the circuit for these. Larger matrices run two rows at a time, so the same summer and switches repeat the same physics thousands of times.</p>
+          <ul>
+            <li><strong>A small language model</strong> ran its state update on the board for every token: 2,446 of 2,446 board programs, 0 wrong tokens, the same text as the computer, at 3.55 s per token.</li>
+            <li><strong>One token of a 369M-parameter model:</strong> every matrix multiply of one full forward step ran on the board (about 3.3 hours) and picked the exact next token. One operation drifted 0.47 %, outside its predicted band, which is exactly what the health checks are there to flag.</li>
+          </ul>
+        </section>
+
+        <section id="evolution">
+          <h2><span class="n">05</span>Three board versions in eight days</h2>
+          <div class="table-wrap">
+          <table class="table wrap1">
+            <thead><tr><th></th><th>v0 · Oct 27</th><th>v0.1 · Oct 30</th><th>v0.2 · Nov 4</th></tr></thead>
+            <tbody>
+              <tr><td>State held by</td><td>Arduino PWM + RC</td><td>Arduino PWM + 2-stage RC</td><td>Waveform generator, no filter</td></tr>
+              <tr><td>Time per step</td><td>67–83 ms</td><td>39–54 ms</td><td>2.5–2.8 ms</td></tr>
+              <tr><td>Matrix</td><td>One, fixed</td><td>Programmable 2 × 2</td><td>Programmable, any sign</td></tr>
+              <tr><td>Sign patterns</td><td>–</td><td>8 of 16</td><td>16 of 16</td></tr>
+              <tr><td>Noise</td><td>–</td><td>≈ 2 mV</td><td>0.42 / 0.77 mV</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <ul>
+            <li><strong>Speed.</strong> v0.2 stopped passing the state through any filter: the waveform generator outputs it directly, so USB became the limit.</li>
+            <li><strong>Noise.</strong> V<sub>REF</sub> came from a resistor divider, a high-impedance source that picked up noise. The summer amplifies that noise by about 2.45 while the readout subtracts V<sub>REF</sub> only once. A capacitor cut it from 4.7 to 1.9 mV, and v0.2 replaced the divider with a regulated supply.</li>
+            <li><strong>Signs.</strong> An inverter per lane gives −x, so each of the four weights can be either sign.</li>
+          </ul>
+          <p>Before v0.2, I wrote a structured peer review of the first version. One of its findings, that the J113 switches leak in their off state at low state voltages, was later confirmed on the v0.2 board.</p>
+        </section>
+
+        <section id="limits">
+          <h2><span class="n">06</span>What doesn't work yet, and how we'd fix it</h2>
+          <div class="table-wrap">
+          <table class="table wrap1">
+            <thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Off switches leak below ≈ 1.7 V</td><td>The gate only reaches −0.6 V when off: a diode that blocked in simulation conducted on the bench</td><td>Keep states within ±0.8 V of V<sub>REF</sub> now; a transistor level-shifter next</td></tr>
+              <tr><td>Noise 0.4–0.8 mV, ~1000× the analog prediction (0.8 µV)</td><td>The scope's 50 V range steps in 3.67 mV, and a steady DC signal rounds the same way every time, so averaging doesn't help</td><td>A dedicated ADC per output, or the 5 V range with an offset calibration</td></tr>
+              <tr><td>Changing u costs ≈ 48 ms</td><td>The two-stage RC needs about 11 τ to settle to 0.01 %</td><td>Write u with the waveform generator, like the state</td></tr>
+              <tr><td>Only 2 lanes</td><td>The instrument has 2 generator and 2 scope channels</td><td>Per-lane converters on a soldered board</td></tr>
+              <tr><td>2–3 % overshoot with a 50 µs tail</td><td>Not the op amps (τ ≈ 0.1 µs, 500× too fast); cause not found yet</td><td>Probe the generator output and the follower separately</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>The noise result is my favourite piece of physics in the project: the measured floor is the instrument's quantisation, about 1000 times above what the circuit itself produces.</p>
+          <figure class="figure wide">
+            <img src="../assets/img/asm_noise_floor.png" alt="Noise per read against averaging window: measured points stay near 1 mV while the analog prediction falls from about 0.01 mV" loading="lazy">
+            <figcaption><b>Fig. 8</b>Measured noise (markers) stays near the scope's quantisation step whatever the averaging window. The circuit's own predicted noise (dashed) is about 1000× lower.</figcaption>
+          </figure>
+          <figure class="figure wide">
+            <img src="../assets/img/asm_timing.png" alt="Left: state step response completing within one microsecond with a small overshoot. Right: input path settling exponentially with the predicted 2.62 ms time constant" loading="lazy">
+            <figcaption><b>Fig. 9</b>Left: the state path settles within 1 µs, so a 3 ms pass is all USB; the inset shows the unexplained 2–3 % overshoot. Right: the input path settles with the predicted 2.62 ms time constant, which is why changing u is slow.</figcaption>
+          </figure>
+
+        </section>
+
+        <section id="learned">
+          <h2><span class="n">07</span>What I learned</h2>
+          <ul>
+            <li><strong>The biggest error was rarely the arithmetic.</strong> In v0.1 it was an unfiltered reference voltage; in v0.2 it was the instrument readout. The resistors and Kirchhoff's laws were never the problem.</li>
+            <li><strong>Predict the voltage before every probe move.</strong> Every node has an expected DC value, so a node that reads wrong points straight at the fault. That found 15 wiring faults without a multimeter.</li>
+            <li><strong>Simulate, then check on the bench.</strong> The gate diode blocked in simulation and conducted in reality.</li>
+            <li><strong>Calibrate each part on its own curve.</strong> Fixed errors can be removed (0.9 % → 0.1 %); only random ones can't.</li>
+          </ul>
+          <p>This project is also the foundation for my <a href="phase-keyed-signalling.html">phase-keyed multi-tone signalling</a> work: because the summer is linear, it should be able to process many tones at once, one per frequency.</p>
+          <div class="chips"><span>Analog circuits</span><span>Op amps</span><span>JFET switching</span><span>Noise analysis</span><span>Error budgets</span><span>Instrument control</span></div>
+        </section>
+
+        <nav class="next">
+          <a href="neuralai.html"><span>← Previous</span><strong>Neuron emulation on FPGAs</strong></a>
+          <a href="phase-keyed-signalling.html"><span>Next case study →</span><strong>Phase-keyed signalling</strong></a>
+        </nav>
+      </article>
+    </div>
+
+    <footer class="footer"><span>© <span class="year">2026</span> Giancarlo Urselli</span><a href="../index.html#contact">Get in touch →</a></footer>
+  </main>
+  <script src="../main.js"></script>
+</body>
+</html>

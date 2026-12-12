@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=3">
 </head>
 <body>
   <header class="nav">
@@ -27,17 +27,17 @@
   </header>
 
   <main class="wrap">
-    <p class="crumbs"><a href="../index.html#work">← Selected work</a> &nbsp;/&nbsp; 03</p>
+    <p class="crumbs"><a href="../index.html#work">← Selected work</a> &nbsp;/&nbsp; 04</p>
 
     <section class="cs-hero">
       <div>
-        <p class="kicker">Case study · Research · in progress</p>
+        <p class="kicker">Case study · Independent research · in progress</p>
         <h1>Phase-keyed multi-tone signalling</h1>
-        <p class="lede">Sending data as a chord rather than a click: several tones down one wire, each carrying bits in its phase. The phase is set passively by capacitors and inductors, and a Fourier transform pulls the tones back apart.</p>
+        <p class="lede">Sending data as a chord rather than a click: several tones down one wire, each carrying bits in its phase. The phase is set passively by capacitors and inductors, and a Fourier transform pulls the tones back apart. It builds on the <a href="analog-state-machine.html">analog state machine</a> from my final project.</p>
       </div>
       <dl class="glance">
-        <div><dt>Context</dt><dd>UC Berkeley · Physics 111A final project</dd></div>
-        <div><dt>Team</dt><dd>With a lab partner</dd></div>
+        <div><dt>Context</dt><dd>UC Berkeley · Physics 111A, extending the final project</dd></div>
+        <div><dt>Team</dt><dd>My own thesis, building on joint work with a lab partner</dd></div>
         <div><dt>Period</dt><dd>Nov 2026 – present</dd></div>
         <div><dt>Output</dt><dd>Paper (in preparation)</dd></div>
         <div><dt>Tools</dt><dd>Python / numpy · Analog Discovery · RC/LC networks · op-amp summers</dd></div>
@@ -55,18 +55,29 @@
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
+          <li><a href="#origin">Where it comes from</a></li>
           <li><a href="#idea">The idea</a></li>
           <li><a href="#honest">What's new, and what isn't</a></li>
           <li><a href="#sim">Simulate first</a></li>
           <li><a href="#plan">Hypotheses &amp; experiments</a></li>
-          <li><a href="#review">Peer review</a></li>
           <li><a href="#learned">What I learned</a></li>
         </ol>
       </nav>
 
       <article class="prose">
+        <section id="origin">
+          <h2><span class="n">01</span>Where it comes from</h2>
+          <p>For our final project, my lab partner and I built a <a href="analog-state-machine.html">programmable analog state machine</a>: op-amp summers and JFET switches that compute one step of a linear system in voltages. Before that, I wrote a peer review of my partner's first version of the board. Two of its limits stood out: it had only two lanes, and rotation-type dynamics needed inverted copies of the state.</p>
+          <p>The key observation is that <strong>the summer is linear, and multi-tone signalling is superposition</strong>. An inverting summer applies the same weights to every frequency in its inputs. If each lane carries N tones instead of one DC level, one physical summer could process N independent states in a single pass, and a Fourier transform separates the results again.</p>
+          <ul>
+            <li><strong>More lanes, in frequency.</strong> N tones per wire give N virtual lanes per physical lane: parallel in frequency, rather than taking turns over passes.</li>
+            <li><strong>Rotations for free.</strong> A lead or lag network multiplies a tone's phasor by |H|e<sup>jφ</sup>. In the complex plane that <em>is</em> a 2-D rotation plus a scale, so reactive elements give rotation-type transitions natively.</li>
+          </ul>
+          <p>This page is the groundwork for that idea: proving, on my own hardware, that phase-keyed tones can be made passively, kept apart and decoded reliably. Running them through the state machine is the planned next step.</p>
+        </section>
+
         <section id="idea">
-          <h2><span class="n">01</span>The idea</h2>
+          <h2><span class="n">02</span>The idea</h2>
           <p>A normal digital link sends one bit per time slot: the voltage is high or low. Instead, we send a short <strong>symbol</strong>: a sum of N sine waves at distinct frequencies, where each tone carries information in whether it <em>leads</em> or <em>lags</em> a reference.</p>
           <p>Capacitors and inductors create those phases naturally. A capacitive branch makes current lead the voltage, and an inductive or RC low-pass branch makes it lag. At a network's corner frequency the high-pass sits at +45° and the low-pass at −45°: two states exactly 90° apart. All the tones share one wire, and the receiver separates them with a DFT (or LC band-pass filters), reads each phase, and recovers the bits.</p>
           <figure class="figure">
@@ -76,7 +87,7 @@
         </section>
 
         <section id="honest">
-          <h2><span class="n">02</span>What's new, and what isn't</h2>
+          <h2><span class="n">03</span>What's new, and what isn't</h2>
           <p>The multiplexing idea itself is well established. Splitting a channel by frequency is FDM (1910s telephone carriers), a phase per sub-carrier is PSK, and orthogonal sub-carriers separated by a DFT is OFDM, which Wi-Fi, LTE/5G and DSL all use. The paper says so plainly.</p>
           <p>Our contribution is narrower and testable:</p>
           <ul>
@@ -88,7 +99,7 @@
         </section>
 
         <section id="sim">
-          <h2><span class="n">03</span>Simulate first, predict before measuring</h2>
+          <h2><span class="n">04</span>Simulate first, predict before measuring</h2>
           <p>Before touching hardware I built the whole link in numpy and wrote down numerical predictions for each experiment. Bench results get compared against predictions made in advance, not tuned after the fact.</p>
 
           <figure class="figure wide">
@@ -115,7 +126,7 @@
         </section>
 
         <section id="plan">
-          <h2><span class="n">04</span>Hypotheses &amp; experiments</h2>
+          <h2><span class="n">05</span>Hypotheses &amp; experiments</h2>
           <div class="table-wrap">
           <table class="table">
             <thead><tr><th>ID</th><th>Hypothesis</th></tr></thead>
@@ -133,7 +144,7 @@
             <thead><tr><th>Exp.</th><th>What</th><th>Status</th></tr></thead>
             <tbody>
               <tr><td>F0</td><td>Full simulation and numerical predictions</td><td><span class="status done">Done</span></td></tr>
-              <tr><td>F1</td><td>Bode/phase sweeps of the lead and lag networks</td><td><span class="status">Next</span></td></tr>
+              <tr><td>F1</td><td>Bode/phase sweeps of the lead and lag networks</td><td><span class="status">Pre-registered · next</span></td></tr>
               <tr><td>F2</td><td>Crosstalk matrix: orthogonal vs non-orthogonal spacing</td><td><span class="status">Planned</span></td></tr>
               <tr><td>F3</td><td>Two-tone analog link through a summing amp and decoded by DFT</td><td><span class="status">Planned</span></td></tr>
               <tr><td>F4</td><td>4–16 tones with 2/4/8 phases from the waveform generator</td><td><span class="status">Planned</span></td></tr>
@@ -141,12 +152,9 @@
             </tbody>
           </table>
           </div>
-        </section>
-
-        <section id="review">
-          <h2><span class="n">05</span>Peer review</h2>
-          <p>The project's first part is a formal peer review of my lab partner's own design, a two-lane analog state processor built on LF356 op-amps and an Arduino. I wrote a structured review (strengths, numbered findings and a verdict) and am re-deriving his headline numbers independently from the raw runs, adding the uncertainties the original analysis was missing.</p>
-          <p>The review also proposes a bridge between the two projects: frequency-multiplexed lanes on his board, left as future work in the paper.</p>
+          <h3>Pre-registered before the bench</h3>
+          <p>The F1 plan, with its predicted numbers and pass/fail criteria, was frozen and hashed before any measurement. One prediction had to be sharpened first: the lead/lag gap is exactly 90° only for matched parts. Two independent 5 % capacitors give about ±2°, so the test was split into a tolerance check (gap within 4° of 90°) and a model check (within 1° of the first-order model using the fitted corner frequencies). If the first fails but the second passes, the model is right and the parts are mismatched.</p>
+          <p>After F1–F5, the planned F6 drives the state machine's unchanged summer board with an N-tone frame per lane, reads the outputs by Fourier transform, and checks that every tone obeys the same update rule.</p>
         </section>
 
         <section id="learned">
@@ -160,7 +168,7 @@
         </section>
 
         <nav class="next">
-          <a href="neuralai.html"><span>← Previous</span><strong>Neuron emulation on FPGAs</strong></a>
+          <a href="analog-state-machine.html"><span>← Previous</span><strong>Analog state machine</strong></a>
           <a href="analog-electronics.html"><span>Next case study →</span><strong>Analog electronics</strong></a>
         </nav>
       </article>

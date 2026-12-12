@@ -212,7 +212,8 @@ a.row:hover { color: inherit; background: linear-gradient(90deg, transparent, va
 .figure img { background: var(--plate); padding: 14px; border: 1px solid var(--rule); width: 100%; }
 .figure figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 .figure figcaption b { font: 500 11px var(--mono); color: var(--brass); letter-spacing: .1em; margin-right: 8px; }
-.figure.wide { margin-left: 0; margin-right: -120px; }
+.figure.wide { margin-left: 0; margin-right: 0; }
+@media (min-width: 1400px) { .figure.wide { margin-right: -120px; } }
 
 .table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 14.5px; }
 .table th { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--ink); }
@@ -290,3 +291,8 @@ a.row:hover { color: inherit; background: linear-gradient(90deg, transparent, va
   .table-wrap { overflow-x: auto; }
   .footer { flex-direction: column; }
 }
+
+/* Long first-column labels: allow wrapping; keep grid children from growing past the viewport */
+.cs-layout > * { min-width: 0; }
+.table-wrap { overflow-x: auto; }
+.table.wrap1 td:first-child { white-space: normal; min-width: 9em; }

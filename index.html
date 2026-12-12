@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="nav">
@@ -42,7 +42,7 @@
         <h2><span class="pulse"></span>Currently</h2>
         <ul>
           <li><b>SurgeMarine</b>Architecting a 6-DOF simulation stack for an autonomous underwater vehicle.</li>
-          <li><b>Research</b>Phase-keyed multi-tone signalling with passive L/C networks, written up as a paper.</li>
+          <li><b>Research</b>Phase-keyed multi-tone signalling, building on the analog state machine from my final project.</li>
           <li><b>Building</b>A decision-support product for robotics teams (stealth, solo, in production).</li>
         </ul>
       </aside>
@@ -117,16 +117,32 @@
         </div>
       </a>
 
-      <a class="feature reveal" href="work/phase-keyed-signalling.html">
+      <a class="feature reveal" href="work/analog-state-machine.html">
         <div class="feature-body">
-          <div class="feature-meta"><span class="idx">03 · Research</span><span>2026 · in progress</span></div>
+          <div class="feature-meta"><span class="idx">03 · Final project</span><span>Fall 2026</span></div>
+          <h3>A programmable analog state machine</h3>
+          <p class="org">UC Berkeley · Physics 111A final project, joint with a lab partner</p>
+          <p class="sum">Every lab circuit built into one machine that computes x<sub>t+1</sub> = A x<sub>t</sub> + B u<sub>t</sub> in voltages, with the matrix set from Python. Iterating it solves equations, oscillates on cue and makes decisions with an error bound.</p>
+          <dl class="stats">
+            <div><dt>0.1%</dt><dd>accuracy per programmable weight</dd></div>
+            <div><dt>~30×</dt><dd>faster per step across 3 versions</dd></div>
+            <div><dt>0</dt><dd>wrong in 169 certified decisions</dd></div>
+          </dl>
+          <span class="link-arrow">Read the case study</span>
+        </div>
+        <div class="feature-visual"><img src="assets/img/asm_block_diagram.png" alt="Block diagram of one step of the analog state machine"></div>
+      </a>
+
+      <a class="feature reverse reveal" href="work/phase-keyed-signalling.html">
+        <div class="feature-body">
+          <div class="feature-meta"><span class="idx">04 · Research</span><span>2026 · in progress</span></div>
           <h3>Phase-keyed multi-tone signalling with passive L/C networks</h3>
-          <p class="org">UC Berkeley · Physics 111A final project, written up as a paper</p>
+          <p class="org">Independent research building on the final project · paper in preparation</p>
           <p class="sum">Sending data as a sum of tones whose phases are set by capacitors and inductors, then separating them with a DFT. Simulated first, with predictions pre-registered before any bench data.</p>
           <ul>
             <li>Simulated link: 0 errors in 714 bits at 1.33 kbit/s</li>
             <li>Five testable hypotheses, six experiments, honest about prior art</li>
-            <li>Includes a peer review of a partner's analog processor</li>
+            <li>Next: running many tones through the state machine at once</li>
           </ul>
           <span class="link-arrow">Read the case study</span>
         </div>
@@ -136,7 +152,7 @@
       <div class="feature-row">
         <a class="feature compact reveal" href="work/analog-electronics.html">
           <div class="feature-body">
-            <div class="feature-meta"><span class="idx">04 · Lab series</span><span>Fall 2026</span></div>
+            <div class="feature-meta"><span class="idx">05 · Lab series</span><span>Fall 2026</span></div>
             <h3>Analog electronics, built and automated</h3>
             <p class="org">Physics 111A · Labs 6–9</p>
             <p class="sum">An AM radio receiver, op-amp and transistor circuits, and a scripted, reproducible measurement pipeline behind every number.</p>
@@ -150,7 +166,7 @@
         </a>
         <a class="feature compact reveal" href="work/connect-catalogue.html">
           <div class="feature-body">
-            <div class="feature-meta"><span class="idx">05 · Personal tool</span><span>2026</span></div>
+            <div class="feature-meta"><span class="idx">06 · Personal tool</span><span>2026</span></div>
             <h3>Connect Catalogue</h3>
             <p class="org">Designed and built for my own use</p>
             <p class="sum">A private, encrypted catalogue of my network, with an AI agent that finds the right people by context ("who could help with X?"), not just by tags.</p>
