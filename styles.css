@@ -296,3 +296,4 @@ a.row:hover { color: inherit; background: linear-gradient(90deg, transparent, va
 .cs-layout > * { min-width: 0; }
 .table-wrap { overflow-x: auto; }
 .table.wrap1 td:first-child { white-space: normal; min-width: 9em; }
+.figure.photo img { padding: 0; background: none; }

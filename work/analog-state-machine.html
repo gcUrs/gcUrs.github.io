@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=3">
+  <link rel="stylesheet" href="../styles.css?v=4">
 </head>
 <body>
   <header class="nav">
@@ -71,6 +71,10 @@
           <p>Each Physics 111A lab builds one circuit on its own: a summer, a switch, an inverter, a rectifier, a filter. The goal was to make them all work together as <strong>one machine that computes one step of a linear system</strong>, with the matrix set from Python, and to iterate that step to solve real problems.</p>
           <p>The state x is two voltages. The matrix A is a set of resistor ratios switched in and out by JFETs. The input u is a filtered PWM voltage. Every result had to land inside an error budget we predicted <em>before</em> measuring.</p>
           <p class="pull">Each weight is accurate to 0.1 %, and every result is checked against a prediction. What limits the machine now is the readout and the breadboard, not the analog circuit.</p>
+          <figure class="figure wide photo">
+            <img src="../assets/img/asm_breadboard.jpg" alt="The v0.2 analog state machine on the bench: a densely wired breadboard on an Analog Discovery Studio, with an Arduino at left" loading="lazy">
+            <figcaption><b>Photo</b>The v0.2 board on the bench, built on the Analog Discovery Studio, with the Arduino that supplies the input u at left. With this much wiring, faults were found by predicting each node's voltage before probing it.</figcaption>
+          </figure>
         </section>
 
         <section id="circuits">
